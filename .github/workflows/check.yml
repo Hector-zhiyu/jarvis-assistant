@@ -7,7 +7,7 @@ jobs:
   public-tree:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -22,10 +22,10 @@ jobs:
   mac-and-iphone:
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
           cache: npm
@@ -37,7 +37,7 @@ jobs:
   relay-container:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Start a clean self-hosted relay
@@ -48,4 +48,9 @@ jobs:
           echo "JARVIS_MAC_TOKEN=$(openssl rand -hex 32)" > relay.env
           trap 'docker compose down -v' EXIT
           docker compose up -d --build
-          curl --fail --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:8787/healthz | jq -e '.ok == true'
+          if ! curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 2 --max-time 4 \
+              --output "$RUNNER_TEMP/health.json" http://127.0.0.1:8787/healthz; then
+            docker compose logs relay
+            exit 1
+          fi
+          jq -e '.ok == true' "$RUNNER_TEMP/health.json"
