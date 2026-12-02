@@ -1,0 +1,10 @@
+data/
+relay.env
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.p8
+*.pem
+*.key
+*.log

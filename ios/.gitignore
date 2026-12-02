@@ -1,0 +1,11 @@
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.xcarchive/
+ExportOptions.local.plist
+Signing.local.xcconfig
+*.mobileprovision
+*.shortcut
+*.xcresult/

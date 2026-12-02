@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09121b">
+  <meta name="referrer" content="no-referrer">
+  <title>JARVIS · iPhone 任务台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brandbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2.5 25.5 9v10L14 25.5 2.5 19V9L14 2.5Z M2.5 9 14 15.5 25.5 9 M14 15.5v10 M8 12l6-3.5 6 3.5"/></svg>
+        <span>JARVIS</span><span class="brand-detail">iPhone 任务台</span>
+      </div>
+      <span id="connection" class="pill" role="status">未配对</span>
+    </header>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section id="pair-view" class="pair-view" aria-labelledby="pair-title">
+      <div class="hero">
+        <svg class="orb" width="138" height="138" viewBox="0 0 138 138" aria-hidden="true">
+          <defs><radialGradient id="orb-light"><stop stop-color="#67e1f6" stop-opacity=".36"/><stop offset="1" stop-color="#67e1f6" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="69" cy="69" r="68" fill="url(#orb-light)"/>
+          <circle cx="69" cy="69" r="53" class="orb-ring" stroke-dasharray="1 5"/>
+          <circle cx="69" cy="69" r="43" class="orb-ring"/>
+          <path d="M26 69a43 43 0 0 1 43-43m0 86a43 43 0 0 0 43-43" class="orb-arc"/>
+          <path d="M69 43 91.5 56v26L69 95 46.5 82V56L69 43Z M46.5 56 69 69 91.5 56 M69 69v26 M58 63l11-6.5L80 63" class="orb-mark"/>
+        </svg>
+        <p class="eyebrow">MAC · PRIVATE LINK</p>
+        <h1 id="pair-title">连接你的 Mac</h1>
+        <p class="lede">在 iPhone 上交代任务，回到这里看 Mac 上的执行进度和结果。</p>
+      </div>
+      <form id="pair-form" class="panel pair-form">
+        <div class="field">
+          <label for="pair-code">配对码</label>
+          <input id="pair-code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" aria-describedby="pair-guide" required>
+          <p id="pair-guide" class="hint">在 Mac 的 JARVIS 设置中生成 8 位配对码。</p>
+        </div>
+        <div class="field">
+          <label for="device-name">设备名称</label>
+          <input id="device-name" type="text" value="iPhone" maxlength="60" autocomplete="off" required>
+        </div>
+        <p id="pair-feedback" class="feedback" role="status" hidden></p>
+        <button id="pair-submit" class="primary" type="submit" disabled>连接 Mac <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <div id="tasks-view" hidden>
+      <section class="task-hero" aria-labelledby="tasks-title">
+        <p class="eyebrow" id="device-label">IPHONE → MAC</p>
+        <h1 id="tasks-title">交给 JARVIS</h1>
+        <p class="lede">发一条任务，让 Mac 继续处理。</p>
+      </section>
+
+      <form id="task-form" class="panel task-form">
+        <label for="task-input">任务指令</label>
+        <textarea id="task-input" rows="3" maxlength="4000" placeholder="例如：整理今天的会议纪要，列出接下来的行动项。" aria-describedby="dictation-guide" required></textarea>
+        <div class="compose-controls">
+          <p id="dictation-guide" class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M6 10.5v1a6 6 0 0 0 12 0v-1M12 17.5v4m-3 0h6"/></svg><span>轻点 iPhone 键盘的麦克风即可听写</span></p>
+          <button id="task-submit" class="primary" type="submit" disabled>发送 <span aria-hidden="true">↑</span></button>
+        </div>
+        <p id="submit-feedback" class="feedback" role="status" hidden></p>
+      </form>
+
+      <section class="task-section" aria-labelledby="activity-title">
+        <div class="section-head">
+          <h2 id="activity-title">任务记录</h2>
+          <button id="refresh" class="quiet" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 7m-1-12v5h-5"/></svg>刷新</button>
+        </div>
+        <p id="list-feedback" class="empty" role="status">正在读取任务…</p>
+        <ol id="task-list" class="task-list"></ol>
+      </section>
+
+      <details id="shortcuts" class="panel shortcuts">
+        <summary>为 Apple 快捷指令配置连接</summary>
+        <div class="shortcut-body">
+          <p class="hint">只有设置 Siri 快捷指令时才需要下面的资料。设备密钥能代表这台 iPhone 提交任务，请勿分享。</p>
+          <div class="field">
+            <label for="base-url">服务地址</label>
+            <div class="copy-row"><input id="base-url" type="text" inputmode="url" readonly><button id="copy-url" class="quiet" type="button">复制</button></div>
+          </div>
+          <button id="reveal-key" class="quiet" type="button" aria-expanded="false" aria-controls="key-field">显示设备密钥</button>
+          <div id="key-field" class="field" hidden>
+            <label for="device-key">设备密钥</label>
+            <div class="copy-row"><input id="device-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" readonly><button id="copy-key" class="quiet" type="button">复制</button></div>
+          </div>
+          <p id="copy-feedback" class="feedback" role="status" hidden></p>
+        </div>
+      </details>
+    </div>
+
+    <footer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>私人连接 · 任务在 Mac 上执行</footer>
+  </main>
+</body>
+</html>

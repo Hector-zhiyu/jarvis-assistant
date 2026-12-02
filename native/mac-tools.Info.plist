@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>org.jarvisassistant.mac.tools</string>
+	<key>CFBundleName</key>
+	<string>JARVIS Mac Tools</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>JARVIS 根据你的指令操作备忘录和邮件；发送邮件前需要确认。</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>JARVIS 根据你的指令查询、创建和调整日历事项。</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>JARVIS 根据你的指令管理日历。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>JARVIS 根据你的指令管理提醒事项。</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>JARVIS 根据你的指令管理提醒事项。</string>
+</dict>
+</plist>

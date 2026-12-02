@@ -1,0 +1,18 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    depends_on: [relay]
+    environment:
+      JARVIS_RELAY_HOSTNAME: ${JARVIS_RELAY_HOSTNAME:?Set the DNS name of your server in relay.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:

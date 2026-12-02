@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'none';object-src 'none';base-uri 'none'">
+<title>JARVIS · 对话</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body class="popup-surface" data-voice-state="off">
+<main class="mini-card">
+  <header class="mini-header">
+    <div class="mini-brand"><svg class="mini-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 13v-2m3 4V9m4 7V8m3 5v-2"/></svg><span>JARVIS</span></div>
+    <div class="mini-window-controls">
+      <button id="detail" title="打开工作台" aria-label="打开工作台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7-9 9M9 4H4v16h16v-5"/></svg></button>
+      <button id="collapse" title="收起到悬浮球" aria-label="收起到悬浮球"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    </div>
+  </header>
+  <section class="mini-voice" aria-labelledby="mini-status-title">
+    <div class="mini-signal" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="mini-signal-ring" cx="18" cy="18" r="15"/><circle class="mini-signal-trace" cx="18" cy="18" r="15"/><path d="M11.5 19.5v-3m4 6v-9m5 11v-13m4 8v-3"/></svg></div>
+    <div class="mini-voice-copy">
+      <h1 id="mini-status-title">语音助手</h1>
+      <p id="mini-status-hint">开启后，说“贾维斯”唤醒。</p>
+    </div>
+  </section>
+  <section class="mini-body" aria-label="对话内容">
+    <p id="mini-notice" class="mini-notice" role="status" hidden></p>
+    <div id="mini-reply" role="log" tabindex="0" aria-live="polite"><p class="mini-empty">也可以给我发消息，回复会显示在这里。</p></div>
+    <p id="mini-transcript" aria-live="polite" hidden></p>
+  </section>
+  <form id="mini-form">
+    <label for="mini-input" class="sr-only">输入消息</label>
+    <textarea id="mini-input" placeholder="给 JARVIS 发消息…" rows="2" maxlength="16000"></textarea>
+    <div class="mini-compose-actions">
+      <button id="mini-mic" type="button" title="开始语音通话" aria-label="开始语音通话"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/></svg><span class="mini-mic-label">立即通话</span></button>
+      <button id="mini-stop-speech" type="button" hidden>停止朗读</button>
+      <button id="mini-stop" type="button" hidden>取消任务</button>
+      <button id="mini-send" type="submit">发送 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M12 5v14"/></svg></button>
+    </div>
+  </form>
+  <footer class="mini-footer">
+    <button id="mini-wake" type="button" aria-pressed="false"><i></i><span>开启唤醒</span></button>
+    <span id="mini-status" aria-live="polite">正在启动…</span>
+    <button id="mini-settings" type="button" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9 4h6l.7 2.3 2.3 1 2.1-.9 1.4 2.4-1.5 1.8v2.8l1.5 1.8-1.4 2.4-2.1-.9-2.3 1-.7 2.3H9l-.7-2.3-2.3-1-2.1.9L2.5 15l1.5-1.8v-2.8L2.5 8.6l1.4-2.4 2.1.9 2.3-1Z"/></svg></button>
+  </footer>
+</main>
+<script src="companion-popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+{$JARVIS_RELAY_HOSTNAME} {
+	reverse_proxy relay:8787
+}

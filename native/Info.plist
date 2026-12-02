@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.jarvisassistant.mac.speech</string>
+<key>CFBundleName</key><string>JARVIS Speech</string>
+<key>NSMicrophoneUsageDescription</key><string>JARVIS 使用麦克风接收你的语音指令。</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>JARVIS 在本机将中文语音转换为文字，供你配置的助手处理。</string>
+</dict></plist>

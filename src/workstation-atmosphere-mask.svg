@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="none">
+  <!-- Retain only the source illustration's wall, dial hardware, platform and floor.
+       The opaque islands containing interface artwork and lettering are excluded. -->
+  <defs>
+    <filter id="soft-edge" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <mask id="cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+      <path fill="#fff" d="M0 0h1672v941H0z"/>
+      <g fill="#000">
+        <rect x="28" y="3" width="303" height="50" rx="4"/>
+        <rect x="424" y="5" width="836" height="43" rx="6"/>
+        <rect x="1407" y="4" width="179" height="44" rx="8"/>
+        <rect x="1590" y="3" width="68" height="48" rx="19"/>
+      </g>
+      <g fill="#000" filter="url(#soft-edge)">
+        <ellipse cx="841" cy="137" rx="62" ry="42"/>
+        <ellipse cx="1015" cy="215" rx="71" ry="51"/>
+        <ellipse cx="1059" cy="342" rx="63" ry="50"/>
+        <ellipse cx="1020" cy="463" rx="61" ry="46"/>
+        <ellipse cx="846" cy="535" rx="66" ry="41"/>
+        <ellipse cx="683" cy="463" rx="65" ry="46"/>
+        <ellipse cx="635" cy="341" rx="57" ry="47"/>
+        <ellipse cx="680" cy="216" rx="64" ry="49"/>
+        <ellipse cx="846" cy="344" rx="73" ry="58"/>
+      </g>
+      <!-- Feathering follows the unlettered tile surfaces. These rounded subregions
+           remove any remaining original glyph pixels around the lettering itself. -->
+      <g fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round">
+        <rect x="823" y="101" width="38" height="34" rx="9"/>
+        <rect x="824" y="141" width="35" height="17" rx="4"/>
+        <rect x="795" y="158" width="95" height="13" rx="5"/>
+        <rect x="991" y="179" width="40" height="35" rx="7"/>
+        <rect x="993" y="218" width="44" height="17" rx="5"/>
+        <rect x="977" y="236" width="80" height="15" rx="5"/>
+        <rect x="1040" y="304" width="38" height="37" rx="7"/>
+        <rect x="1028" y="344" width="67" height="16" rx="4"/>
+        <rect x="1006" y="362" width="105" height="15" rx="5"/>
+        <rect x="1001" y="427" width="35" height="40" rx="9"/>
+        <rect x="976" y="468" width="84" height="18" rx="5"/>
+        <rect x="979" y="487" width="80" height="13" rx="5"/>
+        <rect x="828" y="499" width="34" height="32" rx="5"/>
+        <rect x="815" y="532" width="66" height="18" rx="5"/>
+        <rect x="794" y="550" width="103" height="16" rx="5"/>
+        <rect x="666" y="429" width="36" height="38" rx="7"/>
+        <rect x="659" y="467" width="57" height="18" rx="5"/>
+        <rect x="625" y="486" width="118" height="16" rx="5"/>
+        <rect x="620" y="302" width="34" height="39" rx="7"/>
+        <rect x="616" y="344" width="43" height="15" rx="5"/>
+        <rect x="586" y="361" width="101" height="16" rx="5"/>
+        <rect x="664" y="176" width="36" height="37" rx="7"/>
+        <rect x="643" y="216" width="79" height="19" rx="5"/>
+        <rect x="632" y="237" width="98" height="14" rx="5"/>
+        <rect x="811" y="284" width="70" height="61" rx="11"/>
+        <rect x="785" y="350" width="123" height="25" rx="8"/>
+        <rect x="808" y="377" width="76" height="17" rx="5"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#fff" mask="url(#cutouts)">
+    <path d="M0 0H1672V77H0ZM0 77H12V749H0ZM91 77h8v475h-3v156h-5zM1658 77h14v670h-14z"/>
+    <path d="M574 77h572v511H514v-39h55v-9h5zM757 587h166v145H506v-20h11v18h235z"/>
+    <path d="M0 710h103v22h1557v17h12v192H0Zm32 39v130h513V749Zm1076 0v128h542V749Z" fill-rule="evenodd"/>
+    <path d="M1107 738v141H545V738ZM1143 588h6v146h-6zM505 589h12v142h-12z"/>
+  </g>
+</svg>

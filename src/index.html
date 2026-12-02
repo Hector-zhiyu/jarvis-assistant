@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>JARVIS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="workstation-fidelity.css"></head>
+<body data-voice-state="off">
+<div class="ambient-light" aria-hidden="true"></div>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ico-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"/></symbol>
+  <symbol id="ico-orb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 13v-2m3 4V9m4 7V8m3 5v-2"/></symbol>
+  <symbol id="ico-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></symbol>
+  <symbol id="ico-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 10h18c0-3-3-3-3-10ZM10 21h4"/></symbol>
+  <symbol id="ico-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6M3 3v6h6M12 7v5l3 2"/></symbol>
+  <symbol id="ico-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M9 4h6l.7 2.3 2.3 1 2.1-.9 1.4 2.4-1.5 1.8v2.8l1.5 1.8-1.4 2.4-2.1-.9-2.3 1-.7 2.3H9l-.7-2.3-2.3-1-2.1.9L2.5 15l1.5-1.8v-2.8L2.5 8.6l1.4-2.4 2.1.9 2.3-1Z"/></symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m7 17 10-10M7 7h10v10"/></symbol>
+  <symbol id="ico-up" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M12 5v14"/></symbol>
+  <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3ZM3 6V4h6l2 2"/></symbol>
+  <symbol id="ico-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
+  <symbol id="ico-activity" viewBox="0 0 24 24"><path d="M3 12h4l2-6 5 12 3-6h4"/></symbol>
+  <symbol id="ico-attach" viewBox="0 0 24 24"><path d="m8 13 7.5-7.5a3.2 3.2 0 1 1 4.5 4.5L10 20a5 5 0 0 1-7-7L13 3"/></symbol>
+  <symbol id="ico-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v14H3Z"/><circle cx="12" cy="14" r="3"/></symbol>
+  <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M7 10h10M7 13h6"/></symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+  <symbol id="ico-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ico-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+
+  <symbol id="ico-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><path d="M19 12v8H4V5h12M8 11l4 4L21 5"/></symbol>
+  <symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m3 0h1m3 0h1"/></symbol>
+  <symbol id="ico-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5Zm9 0v6h5M8 13h8m-8 4h8"/></symbol>
+  <symbol id="ico-stack" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="ico-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="ico-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7Z"/></symbol>
+  <symbol id="ico-bars" viewBox="0 0 24 24"><path d="M4 21v-6h3v6m4 0V9h3v12m4 0V3h3v18"/></symbol>
+  <symbol id="ico-processor" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/></symbol>
+  <symbol id="ico-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="ico-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+  <symbol id="ico-send" viewBox="0 0 24 24"><path d="m3 11 18-8-6 18-4-8-8-2Zm8 2 10-10"/></symbol>
+  <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="5.7"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M19 11a7 7 0 0 0-12-5L4 9m0-5v5h5m-4 4a7 7 0 0 0 12 5l3-3m0 5v-5h-5"/></symbol>
+  <symbol id="ico-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="ico-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="ico-mark" viewBox="0 0 48 48"><path fill="#27eaff" stroke="none" d="M20.5 4.5h7L12.4 33.8 3 39Zm9.3 3.3L46 39H26.6l-5.7-5 13.2.1-8.9-17.8Zm-10.4 19-2.8 7 8.4 6H7.8l6.7-9.8Z"/><path stroke="#c9f9ff" stroke-width="1.3" d="m21 5-8.6 16.6m16.6-9.9 9.6 19.2"/></symbol>
+</svg>
+
+<span class="reference-bevels" aria-hidden="true"></span>
+<header class="topbar">
+<div class="brand"><svg aria-hidden="true"><use href="#ico-mark"/></svg><div><b>JARVIS</b><span>AI 助手工作台</span></div></div>
+<nav class="top-nav" aria-label="工作台主导航"><button class=""  data-route="home"><svg aria-hidden="true"><use href="#ico-grid"/></svg><span>工作台</span></button><button class=""  data-route="tasks"><svg aria-hidden="true"><use href="#ico-check"/></svg><span>任务</span></button><button class=""  data-route="memory"><svg aria-hidden="true"><use href="#ico-stack"/></svg><span>记忆</span></button><button class=""  data-route="files"><svg aria-hidden="true"><use href="#ico-folder"/></svg><span>文件</span></button><button class=""  data-route="calendar"><svg aria-hidden="true"><use href="#ico-calendar"/></svg><span>日历</span></button><button class=""  data-route="systems"><svg aria-hidden="true"><use href="#ico-activity"/></svg><span>系统</span></button></nav>
+<div class="window-actions"><button id="find-files" class="icon-button" title="查找工作区文件" aria-label="查找工作区文件"><svg aria-hidden="true"><use href="#ico-search"/></svg></button><button id="history" class="icon-button" title="历史会话" aria-label="历史会话"><svg aria-hidden="true"><use href="#ico-history"/></svg></button><button id="butler" class="icon-button" title="主动管家" aria-label="主动管家"><svg aria-hidden="true"><use href="#ico-bell"/></svg></button><button id="mobile-link" class="icon-button" title="iPhone 连接" aria-label="iPhone 连接"><svg aria-hidden="true"><use href="#ico-phone"/></svg></button><button id="settings" class="icon-button" title="设置" aria-label="设置"><svg aria-hidden="true"><use href="#ico-settings"/></svg></button><button id="overlay" class="icon-button" title="收起到桌面悬浮球 ⌘⇧H" aria-label="收起到桌面悬浮球 ⌘⇧H"><svg aria-hidden="true"><use href="#ico-orb"/></svg></button></div>
+</header>
+<main class="shell" id="dashboard">
+  <nav class="rail panel" aria-label="快捷导航"><button class="rail-button" id="nav-home" data-route="home"><svg aria-hidden="true"><use href="#ico-home"/></svg><span>主页</span></button><button class="rail-button"  data-route="chat"><svg aria-hidden="true"><use href="#ico-chat"/></svg><span>对话</span></button><button class="rail-button" id="nav-tasks" data-route="tasks"><svg aria-hidden="true"><use href="#ico-check"/></svg><span>任务</span></button><button class="rail-button"  data-route="calendar"><svg aria-hidden="true"><use href="#ico-calendar"/></svg><span>日历</span></button><button class="rail-button"  data-route="files"><svg aria-hidden="true"><use href="#ico-folder"/></svg><span>文件</span></button><button class="rail-button" id="nav-memory" data-route="memory"><svg aria-hidden="true"><use href="#ico-stack"/></svg><span>记忆</span></button><button class="rail-button"  data-route="actions"><svg aria-hidden="true"><use href="#ico-bolt"/></svg><span>工具</span></button><button class="rail-button"  data-route="systems"><svg aria-hidden="true"><use href="#ico-activity"/></svg><span>系统</span></button></nav>
+  <div class="left-column">
+    <section class="brief panel" aria-label="本地时间与连接">
+      <div class="local-clock"><time id="clock">--:--</time><span id="date-label"></span></div>
+      <div class="brief-device"><svg aria-hidden="true"><use href="#ico-processor"/></svg><div><b id="brief-chip">Mac</b><span>本机工作台</span></div></div>
+      <div class="hello"><b id="greeting">随时待命</b><span class="connection"><i id="connection-led" class="led"></i><span id="connection-label">正在检查模型</span></span></div>
+    </section>
+    <section class="comms panel" id="chat-panel" aria-labelledby="comms-title" tabindex="-1">
+      <header class="panel-heading comms-heading"><div class="heading-pair"><span class="heading-icon"><svg aria-hidden="true"><use href="#ico-chat"/></svg></span><div><h2 id="comms-title">JARVIS 助手</h2><small>对话与实时转写</small></div></div><div class="comms-tools"><button id="export" class="icon-button" title="导出对话" aria-label="导出对话"><svg aria-hidden="true"><use href="#ico-download"/></svg></button><button id="new-chat" class="icon-button" title="新对话" aria-label="新对话"><svg aria-hidden="true"><use href="#ico-add"/></svg></button></div></header>
+      <div class="messages" id="messages" role="log" tabindex="0" aria-live="polite" aria-label="对话记录">
+        <div class="welcome"><div class="welcome-mark"><svg aria-hidden="true"><use href="#ico-mark"/></svg></div><div><h3>我在，随时听候指令。</h3><p>可以问我问题、让我整理工作区，或用语音继续。</p></div></div>
+      </div>
+      <div class="starter-actions" aria-label="开始操作">
+        <button class=""  data-route="voice"><svg aria-hidden="true"><use href="#ico-mic"/></svg><span>语音通话</span></button><button class=""  data-route="files"><svg aria-hidden="true"><use href="#ico-folder"/></svg><span>工作文件</span></button><button class=""  data-route="calendar"><svg aria-hidden="true"><use href="#ico-calendar"/></svg><span>查看日历</span></button>
+      </div>
+      <section class="composer" aria-label="输入指令">
+        <div id="live-caption" class="live-caption" hidden><span class="led connected"></span><span id="live-caption-text"></span><button id="dismiss-caption" class="icon-button" title="隐藏语音字幕" aria-label="隐藏语音字幕"><svg aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+        <div class="attachment" id="attachment" hidden><img id="attachment-image" alt="待发送的截图"><span>图片会在发送后交给当前模型分析</span><button id="remove-attachment" class="icon-button" title="移除截图" aria-label="移除截图"><svg aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+        <div id="quota-notice" class="quota-notice" hidden></div>
+        <div class="input-frame">
+          <label for="prompt" class="sr-only">输入消息</label>
+          <button id="attach-image" class="icon-button" title="添加图片" aria-label="添加图片"><svg aria-hidden="true"><use href="#ico-attach"/></svg></button>
+          <button id="camera-button" class="icon-button" title="拍照分析" aria-label="拍照分析"><svg aria-hidden="true"><use href="#ico-camera"/></svg></button>
+          <textarea id="prompt" rows="1" placeholder="给 JARVIS 发消息…" maxlength="16000"></textarea>
+          <button id="mic" class="icon-button" title="开始语音通话" aria-label="开始语音通话"><svg aria-hidden="true"><use href="#ico-mic"/></svg></button>
+          <button id="stop" class="icon-button stop-button" title="停止任务与朗读" aria-label="停止任务与朗读" hidden><span></span></button>
+          <button id="send" class="send-button icon-button" title="发送指令" aria-label="发送指令"><span class="sr-only">发送</span><svg aria-hidden="true"><use href="#ico-send"/></svg></button>
+        </div>
+        <div class="composer-meta"><span id="input-hint">Enter 发送</span><button id="queue-status" hidden></button><label class="notification-mode" for="assistant-mode">通知 <select id="assistant-mode"><option value="normal">日常</option><option value="focus">专注</option><option value="quiet">静音</option></select></label><button id="voice-toggle" aria-label="切换语音回复静音" title="切换语音回复静音">语音回复</button></div>
+      </section>
+    </section>
+    <section class="activity panel amber-edge" id="activity-panel" aria-labelledby="activity-title" tabindex="-1">
+      <header class="panel-heading"><h2 id="activity-title"><svg aria-hidden="true"><use href="#ico-check"/></svg> <span id="activity-heading-label">任务队列</span></h2>
+        <span id="activity-mode" class="sr-only"></span>
+        <details class="task-view-menu" id="task-view-menu">
+          <summary><span id="task-filter-label">全部任务</span><svg aria-hidden="true"><use href="#ico-chevron"/></svg></summary>
+      <div class="tabs" role="group" aria-label="队列内容">
+        <button class="active" id="tab-jobs">任务台 <span id="job-count">0</span></button>
+        <button id="tab-tasks">执行记录 <span id="task-count">00</span></button>
+        <button id="tab-memory">记忆 <span id="memory-count">00</span></button>
+        <button id="tab-reminders">提醒 <span id="reminder-count">00</span></button>
+      </div>
+        </details>
+      </header>
+      <div id="job-capacity" class="job-capacity"><span>执行中 <strong id="jobs-running">0 / 3</strong></span><span>排队 <strong id="jobs-queued">0</strong></span><span>待确认 <strong id="jobs-approval">0</strong></span></div>
+      <div class="activity-list" id="activity-list"><div class="empty-activity">这里会显示后台任务。</div></div>
+    </section>
+  </div>
+  <section class="center" id="core-panel" aria-label="JARVIS 核心" tabindex="-1">
+    <div class="orbital-stage" id="reactor">
+      <svg class="orbital-geometry" id="orbital-geometry" viewBox="0 0 520 520" aria-hidden="true"><defs>
+        <linearGradient id="tile-fill" x2="0.8" y2="1"><stop stop-color="#154750" stop-opacity=".95"/><stop offset=".48" stop-color="#0b2731" stop-opacity=".97"/><stop offset="1" stop-color="#06242c" stop-opacity=".94"/></linearGradient>
+        <linearGradient id="tile-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bbfbff"/><stop offset=".38" stop-color="#36c5d2"/><stop offset=".68" stop-color="#24505b"/><stop offset="1" stop-color="#55e9ef"/></linearGradient>
+        <radialGradient id="core-fill" cx=".48" cy=".36" r=".68"><stop stop-color="#103e45"/><stop offset=".7" stop-color="#05313a"/><stop offset="1" stop-color="#07191f"/></radialGradient>
+        <radialGradient id="core-aura"><stop offset=".56" stop-color="#0cf3ff" stop-opacity=".015"/><stop offset=".77" stop-color="#0cf3ff" stop-opacity=".11"/><stop offset="1" stop-color="#0cf3ff" stop-opacity="0"/></radialGradient>
+      </defs><g id="orbit-drawing"></g></svg>
+      <canvas id="core-canvas" class="engine-projection" aria-hidden="true"></canvas>
+      <button id="core-talk" class="core-talk" data-route="voice" aria-describedby="voice-title" disabled><svg aria-hidden="true"><use href="#ico-mark"/></svg><b>JARVIS</b><small id="core-state">STANDBY</small></button>
+      <div class="orbital-controls" aria-label="核心快捷操作">
+<button class="orbit-button" data-route="chat" data-orbit-index="0" style="--i:0" aria-label="对话：文字与转写"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-chat"/></svg><b>对话</b><small>文字与转写</small></span></button><button class="orbit-button" data-route="tasks" data-orbit-index="1" style="--i:1" aria-label="任务：安排与执行"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-check"/></svg><b>任务</b><small>安排与执行</small></span></button><button class="orbit-button" data-route="calendar" data-orbit-index="2" style="--i:2" aria-label="日历：安排与提醒"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-calendar"/></svg><b>日历</b><small>安排与提醒</small></span></button><button class="orbit-button" data-route="actions" data-orbit-index="3" style="--i:3" aria-label="快捷操作：文件与分析"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-bolt"/></svg><b>快捷操作</b><small>文件与分析</small></span></button><button class="orbit-button" data-route="systems" data-orbit-index="4" style="--i:4" aria-label="性能：本机采样"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-bars"/></svg><b>性能</b><small>本机采样</small></span></button><button class="orbit-button" data-route="tools" data-orbit-index="5" style="--i:5" aria-label="工具：本机能力"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-cube"/></svg><b>工具</b><small>本机能力</small></span></button><button class="orbit-button" data-route="files" data-orbit-index="6" style="--i:6" aria-label="文件：访问工作区"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-file"/></svg><b>文件</b><small>访问工作区</small></span></button><button class="orbit-button" data-route="memory" data-orbit-index="7" style="--i:7" aria-label="记忆：查询和整理"><svg viewBox="0 0 180 102" preserveAspectRatio="none" aria-hidden="true"><path d="M8 16C48 -4 130 -4 172 16Q181 20 176 31L143 89Q139 96 130 96H50Q41 96 37 89L4 31Q-1 20 8 16Z" /></svg><span class="orbit-option"><svg aria-hidden="true"><use href="#ico-stack"/></svg><b>记忆</b><small>查询和整理</small></span></button>
+      </div>
+    </div>
+    <div class="projection">
+      <canvas id="projection-canvas" aria-hidden="true"></canvas>
+      <section class="panel projection-tag" id="capability-panel" aria-labelledby="capability-title" tabindex="-1"><header class="panel-heading"><h2 id="capability-title"><svg aria-hidden="true"><use href="#ico-cube"/></svg> 本机工具</h2></header><div id="capability-list" class="capability-list"><span>正在检查本机能力…</span></div><button class="text-button" id="setup-mac-tools">授权 Mac 工具 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></button></section>
+      <section class="panel projection-tag" aria-labelledby="module-title"><header class="panel-heading"><h2 id="module-title"><svg aria-hidden="true"><use href="#ico-orb"/></svg> 核心模块</h2></header>
+        <div class="system-modules">
+          <div class="module"><span class="module-indicator" id="model-indicator"></span><b id="model-provider">模型</b><small id="model-label">正在检查</small></div>
+          <div class="module"><span class="module-indicator amber" id="voice-indicator"></span><b>语音</b><small id="voice-label">正在检查设备</small></div>
+          <div class="module"><span class="module-indicator"></span><b>记忆</b><small id="memory-label">0 条已保存记忆</small></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <div class="right-column">
+    <section class="panel voice-panel" id="voice-panel" aria-labelledby="voice-panel-title" tabindex="-1">
+      <header class="panel-heading"><h2 id="voice-panel-title"><svg aria-hidden="true"><use href="#ico-mic"/></svg> 语音交互</h2><strong id="voice-title" aria-live="polite">语音已关闭</strong></header>
+      <div class="voice-wave"><canvas id="voice-wave" aria-hidden="true"></canvas><span class="wave-in">上轨 · 麦克风</span><span class="wave-out">下轨 · 助手输出</span></div>
+      <div class="voice-copy"><div class="voice-actions">
+        <button id="voice-action" class="primary-button" disabled><svg aria-hidden="true"><use href="#ico-mic"/></svg><span data-label>立即通话</span></button>
+        <button id="wake-action" class="outline-button" disabled aria-pressed="false"><span data-label>开启唤醒</span></button>
+        <button id="interrupt-voice" class="outline-button" hidden>停止播报</button>
+      </div><p id="voice-detail">开启语音唤醒后，说“贾维斯”开始对话。</p></div>
+      <div class="wake-monitor" aria-label="麦克风输入与唤醒词状态"><span id="mic-signal">未收音</span><span class="signal-meter" aria-hidden="true"><i id="mic-meter"></i></span><span id="wake-last">唤醒词未触发</span><span id="voice-turns" hidden></span><span id="voice-cost">今日 0 / 30 分钟</span></div>
+    </section>
+    <section class="panel calendar-panel amber-edge" id="calendar-panel" aria-labelledby="calendar-title" tabindex="-1">
+      <header class="panel-heading"><h2 id="calendar-title"><svg aria-hidden="true"><use href="#ico-calendar"/></svg> 日历与提醒</h2><button class="text-button" id="calendar-today">回到今天</button></header>
+      <div class="calendar-content">
+        <div class="agenda"><span id="agenda-date" class="agenda-date"></span><div id="agenda-list" class="agenda-list"></div><div class="agenda-actions"><button class="text-button" id="calendar-access" hidden>授权读取</button><button class="text-button" id="calendar-reminder"><svg aria-hidden="true"><use href="#ico-add"/></svg> 提醒</button></div></div>
+        <div class="month-calendar" aria-label="选择日历日期">
+          <div class="month-nav"><button id="calendar-prev" class="icon-button" title="上一个月" aria-label="上一个月"><svg aria-hidden="true"><use href="#ico-prev"/></svg></button><span id="calendar-month"></span><button id="calendar-next" class="icon-button" title="下一个月" aria-label="下一个月"><svg aria-hidden="true"><use href="#ico-next"/></svg></button></div>
+          <div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="calendar-days" id="calendar-days"></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel systems amber-edge" id="system-panel" aria-labelledby="systems-title" tabindex="-1">
+      <header class="panel-heading"><h2 id="systems-title"><svg aria-hidden="true"><use href="#ico-activity"/></svg> 系统状态</h2><span id="system-freshness">等待采样</span></header>
+      <div class="system-gauges">
+        <div class="gauge" id="cpu-gauge" aria-label="处理器负载"><div><svg aria-hidden="true"><use href="#ico-processor"/></svg><span>处理器</span><strong id="cpu">—</strong></div></div>
+        <div class="gauge" id="mem-gauge" aria-label="内存占用"><div><svg aria-hidden="true"><use href="#ico-screen"/></svg><span>内存</span><strong id="mem-percent">—</strong></div></div>
+        <div class="gauge" id="storage-gauge" aria-label="磁盘占用"><div><svg aria-hidden="true"><use href="#ico-disk"/></svg><span>存储</span><strong id="storage-percent">—</strong></div></div>
+        <div class="gauge uptime-gauge" aria-label="系统运行时间"><div><svg aria-hidden="true"><use href="#ico-clock"/></svg><span>运行时间</span><strong id="uptime-gauge">—</strong></div></div>
+      </div>
+    </section>
+    <section class="panel metrics" aria-labelledby="metrics-title">
+      <header class="panel-heading"><h2 id="metrics-title"><svg aria-hidden="true"><use href="#ico-bars"/></svg> 性能监测</h2><span>本机实时采样</span></header>
+      <div class="metrics-facts"><div><span id="chip">—</span><strong id="cores">— 核</strong></div><div><span>内存 GB</span><strong><b id="mem">—</b> <small id="mem-total">/ — GB</small></strong></div><div><span>处理器负载</span><strong id="cpu-summary">—</strong></div><div><span title="本应用记录的模型用量；以服务商账单为准">记录用量</span><strong id="tokens">—</strong></div></div>
+      <div class="cpu-series"><div class="cpu-axis" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div><canvas id="cpu-chart" aria-label="最近 CPU 使用率曲线"></canvas></div>
+      <div class="chart-label"><span>约近 2 分钟</span><span>CPU 使用率 · 最新</span></div>
+      <span class="sr-only" id="uptime"></span>
+    </section>
+  </div>
+  <section class="panel actions-panel amber-edge" id="actions-panel" aria-labelledby="actions-title" tabindex="-1">
+    <header class="panel-heading"><h2 id="actions-title"><svg aria-hidden="true"><use href="#ico-bolt"/></svg> 快捷操作</h2></header>
+    <div class="quick-actions">
+      <button class=""  data-route="document"><svg aria-hidden="true"><use href="#ico-file"/></svg><span>写文档</span></button><button class=""  data-route="analyze"><svg aria-hidden="true"><use href="#ico-bars"/></svg><span>分析数据</span></button><button class=""  data-route="plan"><svg aria-hidden="true"><use href="#ico-stack"/></svg><span>制定计划</span></button>
+      <button id="screen-button"><svg aria-hidden="true"><use href="#ico-screen"/></svg><span>分析屏幕</span></button><button class=""  data-route="reminder"><svg aria-hidden="true"><use href="#ico-check"/></svg><span>新建提醒</span></button><button class=""  data-route="find-files"><svg aria-hidden="true"><use href="#ico-search"/></svg><span>查找文件</span></button>
+    </div>
+  </section>
+  <section class="panel files-panel amber-edge" id="files-panel" aria-labelledby="files-title" tabindex="-1">
+    <header class="panel-heading"><h2 id="files-title"><svg aria-hidden="true"><use href="#ico-folder"/></svg> 文件与资源</h2><div class="file-tools"><button id="workspace-path" title="选择工作目录" aria-label="选择工作目录">工作目录 <svg aria-hidden="true"><use href="#ico-chevron"/></svg></button></div></header>
+    <div class="file-strip"><div id="file-list" class="file-list"><span class="files-empty">正在读取工作目录…</span></div><button class="text-button" id="nav-files" title="在 Finder 中打开工作目录">查看全部 <svg aria-hidden="true"><use href="#ico-arrow"/></svg></button></div>
+
+    <div class="file-search" id="file-search" hidden><label class="sr-only" for="file-filter">筛选工作区文件</label><input id="file-filter" type="search" placeholder="筛选工作区文件…"><button id="close-file-search" class="icon-button" aria-label="关闭文件筛选"><svg aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+  </section>
+</main>
+<footer class="status-strip"><span><svg aria-hidden="true"><use href="#ico-lock"/></svg> 本机工作区</span><span id="orbit-voice">STANDBY</span><span id="orbit-agent">STANDBY</span><span class="strip-brand">JARVIS / MAC</span></footer>
+<div class="sr-only" aria-hidden="true"><span id="status-caption"></span><span id="live-mode-label"></span><span id="duplex-status"></span><button id="wake-toggle" aria-pressed="false" tabindex="-1">开启语音唤醒</button></div>
+<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-header"><div><h2>系统设置</h2></div><button type="button" class="close-dialog" aria-label="关闭设置">×</button></div><label class="field">启动时显示<select id="launch-view"><option value="companion">桌面悬浮球（日常）</option><option value="detail">工作台</option></select></label><label class="check-field"><input id="auto-wake" type="checkbox">启动时在本机等待“贾维斯”唤醒</label><label class="field">称呼<input id="user-name" maxlength="30" placeholder="可留空"></label><label class="field">对话模型<input id="model-select" required maxlength="151" pattern="[A-Za-z0-9][A-Za-z0-9.&#95;:\-]*" autocomplete="off"></label><label class="field">语音方式<select id="speech-mode"><option value="realtime">OpenAI Realtime · Cedar</option><option value="local">本地识别与朗读 · 备用</option></select></label><label class="field">实时音色<select id="live-voice-select"></select></label><p id="live-config-note" class="setting-note"></p><div class="voice-sliders"><label class="field">每天实时语音上限（分钟）<input id="voice-daily-minutes" type="number" min="1" max="120" value="30"></label><label class="field">无交流后断开（秒）<input id="live-idle-seconds" type="number" min="30" max="300" value="90"></label></div><p class="setting-note">唤醒前仅本机检测。实时会话期间音频会发送至 OpenAI，产生音频与文本 token 费用；结束后后台任务可继续。本地时长上限不包含任务模型费用。</p><label class="field">备用朗读声音<select id="voice-select"><option value="com.apple.voice.compact.zh-CN.Tingting">婷婷 · 普通话</option></select></label><p class="setting-note" id="neural-status">正在检查本地男声组件…</p><div class="voice-sliders"><label class="field">语速 <span id="rate-value">自然</span><input id="voice-rate" type="range" min="0.32" max="0.58" step="0.01" value="0.45"></label><label class="field">停顿多久后发送<select id="speech-pause"><option value="0.8">0.8 秒 · 较快</option><option value="1.15">1.15 秒 · 自然</option><option value="1.8">1.8 秒 · 慢说</option><option value="2.5">2.5 秒 · 长停顿</option></select></label></div><label class="check-field"><input id="duplex-enabled" type="checkbox" checked>边听边说，启用回声消除与语音打断</label><div class="voice-test"><button type="button" class="outline-button" id="test-voice">开始语音 / 试听</button><button type="button" class="outline-button" id="stop-preview">结束试听会话</button><button type="button" class="outline-button" data-permission="voices">系统声音设置 ↗</button></div><p id="speech-status">正在检查语音组件</p><div class="permission-buttons"><button type="button" data-permission="microphone">麦克风权限 ↗</button><button type="button" data-permission="speech">识别权限 ↗</button><button type="button" data-permission="screen">录屏权限 ↗</button><button type="button" data-permission="accessibility">电脑操控权限 ↗</button></div><p class="setting-note">唤醒词在本机检测。实时对话通过所选语音模型处理。支持回声消除的内置设备和已识别的耳机允许开口打断。电脑操控使用屏幕录制和辅助功能权限。</p><label class="check-field"><input id="login-enabled" type="checkbox">登录 Mac 时启动 JARVIS</label><div class="mac-access"><b>Mac 软件授权</b><p class="setting-note">首次使用各项能力时由 macOS 询问授权。修改记录与发送邮件还会显示具体确认卡。</p><div class="permission-buttons"><button type="button" data-mac-access="calendar">日历</button><button type="button" data-mac-access="reminders">提醒事项</button><button type="button" data-mac-access="notes">备忘录</button><button type="button" data-mac-access="mail">邮件</button><button type="button" id="refresh-mac-status">检查权限</button></div><pre id="mac-permission-status"></pre></div><div class="credential-section"><label class="field">OpenAI API 密钥<input id="api-key" type="password" autocomplete="off" placeholder="输入你的 OpenAI API 密钥"></label><div class="credential-actions"><button type="button" class="outline-button" id="probe">测试现有连接</button><span id="probe-result"></span></div><p>在此保存的密钥由 macOS 钥匙串加密。也可在启动前设置 OPENAI_API_KEY。对话和主动附加的图片将发送至 OpenAI。</p></div><div class="dialog-footer"><span id="settings-feedback"></span><button class="primary-button" type="submit">保存设置</button></div></form></dialog>
+<dialog id="mobile-dialog" aria-labelledby="mobile-heading">
+  <div class="dialog-header"><h2 id="mobile-heading">iPhone 连接</h2><button class="close-dialog" aria-label="关闭 iPhone 连接">×</button></div>
+  <p id="phone-relay-state" role="status">正在检查中继。</p>
+  <form id="phone-relay-form">
+    <label class="field">JARVIS 中继地址<input id="phone-relay-server" type="text" autocomplete="off" placeholder="https://"></label>
+    <label class="field">Mac 连接密钥<input id="phone-relay-token" type="password" autocomplete="off" placeholder="已配置时可留空"></label>
+    <label class="check-field"><input id="phone-relay-memory" type="checkbox">共享明确保存的记忆</label>
+    <div class="butler-actions">
+      <button id="phone-relay-save" class="primary-button" type="submit">保存连接</button>
+      <button id="phone-relay-pair" class="outline-button" type="button" disabled>生成 iPhone 配对码</button>
+      <button id="phone-relay-refresh" class="outline-button" type="button">刷新</button>
+    </div>
+  </form>
+  <div id="phone-relay-code-box" hidden>
+    <span>iPhone 一次性配对码</span><strong id="phone-relay-code" aria-live="polite"></strong>
+    <p class="setting-note" id="phone-relay-code-note"></p>
+  </div>
+  <ul id="phone-relay-devices" aria-label="已连接的 iPhone"></ul>
+  <p id="phone-relay-feedback" class="setting-note" role="status"></p>
+  <details id="mobile-legacy"><summary>备用网页连接</summary>
+  <p id="mobile-state" role="status"></p>
+  <div class="butler-actions">
+    <button id="mobile-toggle" class="primary-button" type="button"></button>
+    <button id="mobile-pair" class="outline-button" type="button" disabled>生成配对码</button>
+    <button id="mobile-refresh" class="outline-button" type="button">刷新状态</button>
+  </div>
+  <div id="mobile-code-box" hidden>
+    <span>一次性配对码</span><strong id="mobile-code" aria-live="polite"></strong>
+    <span id="mobile-code-note" class="setting-note"></span>
+  </div>
+  <div id="mobile-network-box">
+    <b>加密连接</b>
+    <p id="mobile-network-state" class="setting-note"></p>
+    <div class="butler-actions">
+      <button id="mobile-copy-url" class="outline-button" type="button" hidden>复制手机地址</button>
+      <button id="mobile-enable-network" class="outline-button" type="button" hidden>启用私有连接</button>
+      <button id="mobile-setup-help" class="outline-button" type="button">查看 Tailscale 设置 ↗</button>
+    </div>
+  </div>
+  <h3>已配对设备</h3>
+  <ul id="mobile-devices"></ul>
+  <p id="mobile-feedback" class="setting-note" role="status"></p>
+  </details>
+</dialog>
+<dialog id="butler-dialog" aria-labelledby="butler-heading">
+  <div class="dialog-header"><h2 id="butler-heading">主动管家</h2><button class="close-dialog" aria-label="关闭主动管家">×</button></div>
+  <div class="butler-actions">
+    <button class="outline-button" type="button" id="butler-report">查看今日任务</button>
+  </div>
+  <p id="butler-summary" role="status" hidden></p>
+  <p id="butler-sources" class="setting-note" role="status"></p>
+  <p id="butler-source-details" class="setting-note" hidden></p>
+  <ul id="butler-history" aria-label="最近的主动通知"></ul>
+  <details id="butler-rules">
+    <summary>通知设置</summary>
+    <form id="butler-form">
+      <label class="check-field"><input id="butler-enabled" type="checkbox">启用主动管家</label>
+      <label class="check-field"><input id="butler-tasks" type="checkbox">任务交付、需确认和进度提醒</label>
+      <label class="check-field"><input id="butler-speech" type="checkbox">空闲时用本地语音播报</label>
+      <div class="butler-time-fields">
+        <label class="field">每日汇报<input id="butler-time" type="time"></label>
+        <label class="field">免打扰开始<input id="butler-start" type="time" required></label>
+        <label class="field">免打扰结束<input id="butler-end" type="time" required></label>
+      </div>
+      <p class="setting-note">时间跟随 Mac。每日汇报留空即关闭。免打扰开始与结束相同即关闭。</p>
+      <label class="field">任务多久未更新时提醒（小时）<input id="butler-stale" type="number" min="1" max="72" step="1" required></label>
+      <label class="field">重要发件人<textarea id="butler-senders" rows="3" maxlength="2600" placeholder="完整邮箱地址，每行一个"></textarea></label>
+      <p class="setting-note">邮件提醒使用 Mac 邮件的未读收件箱。留空停用。需已在系统设置中允许 JARVIS 控制邮件。</p>
+      <div class="dialog-footer"><span id="butler-feedback" role="status"></span><button class="primary-button" type="submit">保存通知设置</button></div>
+    </form>
+  </details>
+</dialog>
+<dialog id="approval-dialog"><div class="dialog-header"><div><h2 id="approval-title">确认操作</h2></div></div><p id="approval-description"></p><pre id="approval-preview" tabindex="0"></pre><div class="dialog-footer"><button class="outline-button" id="approval-deny">取消</button><button class="primary-button" id="approval-allow">确认覆盖</button></div></dialog>
+<dialog id="task-dialog"><div class="dialog-header"><div><h2 id="task-detail-title">任务详情</h2></div><button class="close-dialog" aria-label="关闭详情">×</button></div><pre id="task-detail-body" tabindex="0"></pre><button class="outline-button" id="reveal-output" hidden>在 Finder 中显示文件</button></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="history-dialog"><div class="dialog-header"><div><h2>历史会话</h2></div><button class="close-dialog" aria-label="关闭历史">×</button></div><div id="history-list"></div></dialog>
+<dialog id="camera-dialog"><div class="dialog-header"><div><h2>拍照分析</h2></div><button class="close-dialog" aria-label="关闭摄像头">×</button></div><video id="camera-preview" autoplay muted playsinline></video><p class="setting-note">预览留在本机。拍照后可检查图片，点击发送才会发送至 OpenAI。</p><div class="dialog-footer"><button id="take-photo" class="primary-button">拍照并附加</button></div></dialog>
+<dialog id="memory-dialog" aria-labelledby="memory-dialog-title"><div class="dialog-header"><h2 id="memory-dialog-title">编辑记忆</h2><button class="close-dialog" aria-label="关闭记忆编辑">×</button></div><label class="field">记忆内容<textarea id="memory-edit" rows="5" maxlength="800"></textarea></label><p class="setting-note" id="memory-feedback" role="status"></p><div class="dialog-footer"><button id="save-memory" class="primary-button">保存记忆</button></div></dialog>
+<dialog id="reminder-dialog"><div class="dialog-header"><h2>添加提醒</h2><button class="close-dialog" aria-label="关闭提醒">×</button></div><form id="reminder-form"><label class="field">提醒内容<input id="reminder-text" required maxlength="500"></label><label class="field">提醒时间<input id="reminder-time" type="datetime-local" required></label><p class="setting-note">应用运行时提醒。退出期间到期的提醒会在下次启动时补发。</p><div class="dialog-footer"><button class="primary-button" type="submit">创建提醒</button></div></form></dialog>
+<script src="voice-policy.js"></script><script src="workstation-visuals.js"></script><script src="renderer.js"></script>
+</body></html>
